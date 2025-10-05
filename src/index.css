@@ -1,0 +1,443 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+:root {
+  --space-bg: radial-gradient(circle at 20% 10%, rgba(76, 124, 243, 0.25), transparent 40%),
+               radial-gradient(circle at 80% 30%, rgba(156, 109, 253, 0.25), transparent 40%),
+               linear-gradient(180deg, #0A0F1E 0%, #0A0F1E 100%);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--space-bg);
+}
+
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.btn-primary {
+  @apply px-4 py-2 rounded-md font-rajdhani text-white bg-neonblue hover:bg-cosmicviolet transition-shadow duration-300 shadow-glow;
+}
+
+.btn-outline {
+  @apply px-4 py-2 rounded-md font-rajdhani text-white border border-neonblue hover:border-cosmicviolet transition-colors duration-300;
+}
+
+.card {
+  @apply glass rounded-lg p-4 shadow-violetGlow;
+}
+
+.nav-link {
+  @apply inline-flex items-center justify-center rounded-full border px-4 py-2 font-rajdhani uppercase text-xs text-slate-100/80 transition-all duration-300;
+  background: rgba(15, 23, 42, 0.35);
+  border-color: rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.25);
+  letter-spacing: 0.32em;
+}
+
+.nav-link:hover {
+  background: rgba(10, 12, 24, 0.75);
+  border-color: rgba(148, 163, 184, 0.55);
+  color: rgba(248, 250, 252, 0.95);
+  box-shadow: 0 0 18px rgba(15, 23, 42, 0.4);
+}
+
+.nav-link-active {
+  background: rgba(76, 124, 243, 0.25);
+  border-color: rgba(76, 124, 243, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(76, 124, 243, 0.35);
+}
+
+.nav-link-emphasis {
+  background: linear-gradient(135deg, rgba(76, 124, 243, 0.92), rgba(138, 92, 246, 0.88));
+  border-color: rgba(76, 124, 243, 0.9);
+  color: #ffffff;
+  box-shadow: 0 0 28px rgba(76, 124, 243, 0.4);
+}
+
+.nav-link-emphasis:hover {
+  background: linear-gradient(135deg, rgba(32, 52, 105, 0.95), rgba(76, 124, 243, 0.88));
+  border-color: rgba(148, 163, 184, 0.65);
+}
+
+.module-palette {
+  position: relative;
+  overflow: hidden;
+}
+
+.module-palette__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 0.65rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.module-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(10, 15, 30, 0.65);
+  padding: 1.15rem 1.2rem;
+  text-align: left;
+  color: rgba(226, 232, 240, 0.85);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease, background 0.3s ease;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.module-card:focus-visible {
+  outline: 2px solid rgba(148, 163, 184, 0.65);
+  outline-offset: 2px;
+}
+
+.module-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(148, 163, 184, 0.55);
+  background: rgba(15, 23, 42, 0.75);
+  box-shadow: 0 18px 35px rgba(7, 15, 35, 0.45);
+}
+
+.module-card__glow {
+  position: absolute;
+  inset: -40% -30%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.15), transparent 55%),
+              radial-gradient(circle at 70% 70%, var(--module-color, rgba(76, 124, 243, 0.6)), transparent 65%);
+  opacity: 0.15;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.module-card:hover .module-card__glow {
+  opacity: 0.35;
+}
+
+.module-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.module-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), var(--module-color, rgba(76, 124, 243, 0.85)));
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 25px rgba(10, 20, 40, 0.4);
+}
+
+.module-card__title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.module-card__subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.module-card__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.module-card__metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.7rem;
+  background: rgba(12, 23, 44, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+.module-card__metric strong {
+  font-weight: 700;
+  color: rgba(248, 250, 252, 0.95);
+}
+
+.module-card__metric--positive {
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(22, 101, 52, 0.35);
+  color: rgba(187, 247, 208, 0.9);
+}
+
+.module-card__metric--positive strong {
+  color: rgba(74, 222, 128, 0.95);
+}
+
+.module-card__metric--negative {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(127, 29, 29, 0.35);
+  color: rgba(254, 226, 226, 0.9);
+}
+
+.module-card__metric--negative strong {
+  color: rgba(248, 113, 113, 0.92);
+}
+
+.module-card__cta {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.85);
+  transition: color 0.3s ease;
+}
+
+.module-card:hover .module-card__cta {
+  color: rgba(248, 250, 252, 0.95);
+}
+
+.mission-adviser {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mission-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mission-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: rgba(226, 232, 240, 0.75);
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.mission-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mission-section__title {
+  font-family: 'Rajdhani', sans-serif;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.mission-alert-list,
+.mission-kit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mission-alert {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(10, 15, 30, 0.6);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mission-alert__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.83rem;
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.mission-alert__heading span {
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.mission-alert__hint {
+  font-size: 0.72rem;
+  color: rgba(226, 232, 240, 0.7);
+}
+
+.mission-alert--critical {
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(153, 27, 27, 0.35);
+  box-shadow: 0 8px 24px rgba(153, 27, 27, 0.35);
+}
+
+.mission-alert--warning {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(146, 64, 14, 0.35);
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.28);
+}
+
+.mission-alert--advisory {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(15, 118, 110, 0.28);
+}
+
+.mission-alert--success {
+  border-color: rgba(74, 222, 128, 0.35);
+  background: rgba(22, 101, 52, 0.35);
+  color: rgba(187, 247, 208, 0.92);
+}
+
+.mission-kit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(11, 18, 35, 0.65);
+  padding: 1rem 1.1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission-kit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 85% 20%, rgba(76, 124, 243, 0.25), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mission-kit:hover::after {
+  opacity: 1;
+}
+
+.mission-kit__title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.9);
+}
+
+.mission-kit__summary {
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.8);
+  line-height: 1.5;
+}
+
+.mission-kit__modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.mission-kit__module-chip {
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.55);
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.mission-kit__cta {
+  align-self: flex-start;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 124, 243, 0.5);
+  background: linear-gradient(135deg, rgba(76, 124, 243, 0.85), rgba(138, 92, 246, 0.75));
+  color: #ffffff;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission-kit__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+}
+
+.mission-empty {
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.7);
+}
+
+.title-glow {
+  text-shadow: 0 0 16px rgba(76, 124, 243, 0.6), 0 0 32px rgba(156, 109, 253, 0.6);
+}
+
+.canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.marker-glow {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgba(76, 124, 243, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+.marker-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9), rgba(76, 124, 243, 0.2));
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
